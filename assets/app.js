@@ -38,7 +38,7 @@
     return '' +
       '<section class="hero">' +
         '<h1>كل كتب تالتة ثانوي في مكان واحد</h1>' +
-        '<p class="lead">كتب الوزارة الرسمية PDF + الكتب الخارجية بأسعارها وروابط الشراء. العام الدراسي ' + esc(D.site.year) + '.</p>' +
+        '<p class="lead">كتب الوزارة الرسمية PDF + الكتب الخارجية بأسعارها وروابط الشراء. العام الدراسي <span dir="ltr">' + esc(D.site.year) + '</span>.</p>' +
         '<div class="stats">' +
           '<span class="stat">' + D.subjects.length + ' مادة</span>' +
           '<span class="stat">' + countAll("official") + ' كتاب وزارة</span>' +
@@ -49,7 +49,7 @@
       '<div id="results"></div>' +
       '<h2>اختار شعبتك</h2><div class="grid branches">' + branches + '</div>' +
       '<h2>كل المواد</h2><div class="chips">' + D.subjects.map(subjectChip).join("") + '</div>' +
-      '<div class="note">كتب الوزارة للترم الأول ' + esc(D.site.year) + ' نازلة كلها. الترم التاني الوزارة لسه ما نزّلتهوش على المكتبة الرسمية — أول ما ينزل هنضيفه.</div>';
+      '<div class="note">كتب الوزارة للترم الأول <span dir="ltr">' + esc(D.site.year) + '</span> نازلة كلها. الترم التاني الوزارة لسه ما نزّلتهوش على المكتبة الرسمية — أول ما ينزل هنضيفه.</div>';
   }
 
   function viewBranch(id) {
@@ -103,7 +103,7 @@
 
   function viewAbout() {
     return '<a class="back" href="#/">→ الرئيسية</a><h1>عن الموقع</h1>' +
-      '<p>موقع مجاني لطلاب الصف الثالث الثانوي في مصر. فيه كتب الوزارة الرسمية للترم الأول ' + esc(D.site.year) +
+      '<p>موقع مجاني لطلاب الصف الثالث الثانوي في مصر. فيه كتب الوزارة الرسمية للترم الأول <span dir="ltr">' + esc(D.site.year) +
       '، وكل الكتب الخارجية المشهورة بأسعارها وأماكن شرائها.</p>' +
       '<h2>المصادر</h2>' +
       '<p>الكتب الرسمية: <a href="' + esc(D.site.sources.official.url) + '" target="_blank" rel="noopener">' + esc(D.site.sources.official.label) + '</a>.</p>' +
