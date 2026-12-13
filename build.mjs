@@ -25,7 +25,7 @@ function head({ title, desc, canonical, depth, jsonld }) {
 <link rel="canonical" href="${esc(canonical)}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="كتب تالتة ثانوي">
+<meta property="og:site_name" content="كتب ثالثة ثانوي">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
@@ -55,7 +55,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 function header(depth) {
   return `<header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="${home(depth)}"><span class="logo">📚</span><span>كتب تالتة ثانوي</span></a>
+    <a class="brand" href="${home(depth)}"><span class="logo">📚</span><span>كتب ثالثة ثانوي</span></a>
     <span class="pill" dir="ltr">${esc(YEAR)}</span>
   </div>
 </header>`;
@@ -94,20 +94,20 @@ const officialCount = D.subjects.reduce((a, s) => a + s.official.length, 0);
 const homeJsonld = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": BASE + "#website", url: BASE, name: "كتب تالتة ثانوي", inLanguage: "ar", description: "كتب الوزارة الرسمية للصف الثالث الثانوي 2026-2027 بصيغة PDF، مرتبة بالمادة والشعبة." },
-    { "@type": "CollectionPage", "@id": BASE + "#page", url: BASE, name: `كتب تالتة ثانوي ${YEAR} — كتب الوزارة PDF`, isPartOf: { "@id": BASE + "#website" }, inLanguage: "ar" },
+    { "@type": "WebSite", "@id": BASE + "#website", url: BASE, name: "كتب ثالثة ثانوي", inLanguage: "ar", description: "كتب الوزارة الرسمية للصف الثالث الثانوي 2026-2027 بصيغة PDF، مرتبة بالمادة والشعبة." },
+    { "@type": "CollectionPage", "@id": BASE + "#page", url: BASE, name: `كتب ثالثة ثانوي ${YEAR} — كتب الوزارة PDF`, isPartOf: { "@id": BASE + "#website" }, inLanguage: "ar" },
     { "@type": "ItemList", name: "المواد", numberOfItems: D.subjects.length, itemListElement: D.subjects.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: BASE + "subject/" + s.id + "/" })) }
   ]
 };
 
 write("index.html", head({
-  title: `كتب تالتة ثانوي ${YEAR} — تحميل كتب الوزارة PDF لكل المواد والشعب`,
-  desc: `كل كتب الوزارة للصف الثالث الثانوي (تالتة ثانوي) ${YEAR} بصيغة PDF، مرتبة بالمادة والشعبة: علمي علوم، علمي رياضة، وأدبي. ${officialCount} كتاب بتحميل مباشر من المكتبة الإلكترونية للوزارة.`,
+  title: `كتب ثالثة ثانوي ${YEAR} — تحميل كتب الوزارة PDF لكل المواد والشعب`,
+  desc: `كل كتب الوزارة للصف الثالث الثانوي (ثالثة ثانوي) ${YEAR} بصيغة PDF، مرتبة بالمادة والشعبة: علمي علوم، علمي رياضة، وأدبي. ${officialCount} كتاب بتحميل مباشر من المكتبة الإلكترونية للوزارة.`,
   canonical: BASE, depth: 0, jsonld: homeJsonld
 }) + header(0) + `
 <main id="app" class="wrap" tabindex="-1">
   <section class="hero">
-    <h1>كتب تالتة ثانوي ${esc(YEAR)} — كتب الوزارة PDF</h1>
+    <h1>كتب ثالثة ثانوي ${esc(YEAR)} — كتب الوزارة PDF</h1>
     <p class="lead">كل المواد والشعب في مكان واحد: PDF رسمي من المكتبة الإلكترونية لوزارة التربية والتعليم.</p>
     <div class="stats"><span class="stat">${D.subjects.length} مادة</span><span class="stat">${officialCount} كتاب وزارة</span></div>
   </section>
@@ -129,7 +129,7 @@ for (const b of D.branches) {
   const canonical = BASE + "branch/" + b.id + "/";
   write(`branch/${b.id}/index.html`, head({
     title: `كتب الصف الثالث الثانوي ${b.name} ${YEAR} PDF — كل المواد`,
-    desc: `كل كتب وزارة ${b.name} لتالتة ثانوي ${YEAR} PDF: ${list.map((s) => s.name).join("، ")}. تحميل مباشر من المكتبة الإلكترونية للوزارة.`,
+    desc: `كل كتب وزارة ${b.name} لثالثة ثانوي ${YEAR} PDF: ${list.map((s) => s.name).join("، ")}. تحميل مباشر من المكتبة الإلكترونية للوزارة.`,
     canonical, depth: 2,
     jsonld: {
       "@context": "https://schema.org", "@graph": [
@@ -143,7 +143,7 @@ for (const b of D.branches) {
   }) + header(2) + `
 <main id="app" class="wrap" tabindex="-1">
   <nav class="crumbs" aria-label="مسار"><a href="../../">الرئيسية</a> <span>›</span> <span>${esc(b.name)}</span></nav>
-  <h1>كتب ${esc(b.name)} — تالتة ثانوي ${esc(YEAR)}</h1>
+  <h1>كتب ${esc(b.name)} — ثالثة ثانوي ${esc(YEAR)}</h1>
   <p class="lead">${esc(b.desc)}</p>
   <div class="list two">${cards}</div>
   <p class="dim"><a href="../../">كل المواد والشعب</a></p>
@@ -161,7 +161,7 @@ for (const s of D.subjects) {
   const sibChips = siblings.map((x) => `<a class="chip" href="../../subject/${esc(x.id)}/">${esc(x.icon || "📘")} ${esc(x.name)}</a>`).join("");
   write(`subject/${s.id}/index.html`, head({
     title: `كتب ${s.name} للصف الثالث الثانوي ${YEAR} PDF — كتب الوزارة`,
-    desc: `تحميل كتب ${s.name} لتالتة ثانوي ${YEAR} PDF رسمية من وزارة التربية والتعليم (${langs}). ${s.official.length} كتاب، الترم الأول${br ? " — " + br : ""}.`,
+    desc: `تحميل كتب ${s.name} لثالثة ثانوي ${YEAR} PDF رسمية من وزارة التربية والتعليم (${langs}). ${s.official.length} كتاب، الترم الأول${br ? " — " + br : ""}.`,
     canonical, depth: 2,
     jsonld: {
       "@context": "https://schema.org", "@graph": [
@@ -189,7 +189,7 @@ for (const s of D.subjects) {
 
 /* ---------- عن الموقع ---------- */
 write("about/index.html", head({
-  title: "عن الموقع — كتب تالتة ثانوي",
+  title: "عن الموقع — كتب ثالثة ثانوي",
   desc: "موقع مجاني لطلاب الصف الثالث الثانوي في مصر: كتب الوزارة الرسمية PDF للترم الأول، من غير تسجيل ولا تتبع.",
   canonical: BASE + "about/", depth: 1,
   jsonld: { "@context": "https://schema.org", "@type": "AboutPage", url: BASE + "about/", name: "عن الموقع", inLanguage: "ar" }
