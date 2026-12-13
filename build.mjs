@@ -4,7 +4,8 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const BASE = "https://waladsaa-dotcom.github.io/kotob-taltes-thanawy/";
 const D = JSON.parse(readFileSync("data/books.json", "utf8"));
-const V = "11";
+const V = "12";
+const INDE = "fc0fffa2c6224b7f78f9a8d149255f11";
 const YEAR = D.site.year;
 const today = new Date().toISOString().slice(0, 10);
 
@@ -76,7 +77,13 @@ function header(depth, opts = {}) {
 }
 
 function footer(depth) {
+  const nav = [
+    `<a href="${home(depth)}">الرئيسية</a>`,
+    ...D.branches.map((x) => `<a href="${home(depth)}branch/${x.id}/">كتب ${esc(x.name)}</a>`),
+    `<a href="${home(depth)}about/">عن الموقع</a>`
+  ].join("");
   return `<footer class="wrap foot">
+  <nav class="footnav" aria-label="روابط الموقع">${nav}</nav>
   <p>كل الكتب من المكتبة الإلكترونية لوزارة التربية والتعليم. الموقع مجاني، من غير تسجيل ولا تتبع.</p>
   <p>آخر تحديث: <span>${esc(D.site.updated)}</span> · <a href="${home(depth)}about/">عن الموقع</a></p>
 </footer>
@@ -239,6 +246,8 @@ for (const b of D.branches) {
     <p class="hero-sub">${list.length} مواد · ${list.reduce((a, s) => a + s.official.length, 0)} كتاب وزارة</p>
   </section>
   <div class="list two" style="margin-top:16px">${cards}</div>
+  <h2>شعب تانية</h2>
+  <div class="chips">${D.branches.filter((x) => x.id !== b.id).map((x) => `<a class="chip" href="../${esc(x.id)}/">كتب ${esc(x.name)}</a>`).join("")}</div>
   <a class="cta" href="../../" style="margin-top:14px">كل المواد والشعب</a>
 </main>
 ` + footer(2));
@@ -258,7 +267,7 @@ for (const s of D.subjects) {
   const sibChips = siblings.map((x, i) => `<a class="chip" href="../../subject/${esc(x.id)}/">${esc(x.name)} <small>(${x.official.length})</small></a>`).join("");
   write(`subject/${s.id}/index.html`, head({
     title: `كتب ${s.name} للصف الثالث الثانوي ${YEAR} PDF — كتب الوزارة`,
-    desc: `تحميل كتب ${s.name} لثالثة ثانوي ${YEAR} PDF رسمية من وزارة التربية والتعليم (${langs}). ${s.official.length} كتاب، الترم الأول${br ? " — " + br : ""}.`,
+    desc: `تحميل كتب ${s.name} لثالثة ثانوي ${YEAR} PDF رسمية من وزارة التربية والتعليم (${langs}). ${s.official.length} كتاب الترم الأول${br ? " — " + br : ""}.`,
     canonical, depth: 2,
     jsonld: {
       "@context": "https://schema.org", "@graph": [
@@ -282,6 +291,7 @@ for (const s of D.subjects) {
   <h2>كتب الوزارة (رسمية)</h2>
   <p class="dim">PDF من المكتبة الإلكترونية لوزارة التربية والتعليم — الترم الأول <bdi>${esc(YEAR)}</bdi>.</p>
   <div class="list two" id="books">${cards || '<p class="empty">مفيش كتب مضافة للمادة دي لسه.</p>'}</div>
+  ${(s.branches || []).length ? `<h2>كتب الشعبة</h2><div class="chips">${(s.branches || []).map((bid) => `<a class="chip" href="../../branch/${esc(bid)}/">كل مواد ${esc(branchName(bid))}</a>`).join("")}</div>` : ""}
   ${sibChips ? `<h2>مواد تانية</h2><div class="chips">${sibChips}</div>` : ""}
   <a class="cta" href="../../" style="margin-top:16px">كل المواد والشعب</a>
 </main>
@@ -293,7 +303,12 @@ write("about/index.html", head({
   title: "عن الموقع — كتب ثالثة ثانوي",
   desc: "موقع مجاني لطلاب الصف الثالث الثانوي في مصر: كتب الوزارة الرسمية PDF للترم الأول، من غير تسجيل ولا تتبع.",
   canonical: BASE + "about/", depth: 1,
-  jsonld: { "@context": "https://schema.org", "@type": "AboutPage", url: BASE + "about/", name: "عن الموقع", inLanguage: "ar" }
+  jsonld: { "@context": "https://schema.org", "@graph": [
+    { "@type": "AboutPage", url: BASE + "about/", name: "عن الموقع — كتب ثالثة ثانوي", inLanguage: "ar" },
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "الرئيسية", item: BASE },
+      { "@type": "ListItem", position: 2, name: "عن الموقع", item: BASE + "about/" }] }
+  ] }
 }) + header(1, { about: true }) + `
 <main id="app" class="wrap" tabindex="-1">
   <section class="hero page">
@@ -327,6 +342,7 @@ writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 ${urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>${u.p}</priority></url>`).join("\n")}
 </urlset>
 `);
+writeFileSync(`${INDE}.txt`, INDE);
 writeFileSync("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASE}sitemap.xml\n`);
 
 console.log(`built: 1 home, ${D.branches.length} branches, ${D.subjects.length} subjects, about, sitemap (${urls.length} urls), robots`);
