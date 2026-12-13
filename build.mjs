@@ -107,7 +107,7 @@ write("index.html", head({
 }) + header(0) + `
 <main id="app" class="wrap" tabindex="-1">
   <section class="hero">
-    <h1>كتب ثالثة ثانوي ${esc(YEAR)} — كتب الوزارة PDF</h1>
+    <h1>كتب ثالثة ثانوي <span dir="ltr">${esc(YEAR)}</span> — كتب الوزارة PDF</h1>
     <p class="lead">كل المواد والشعب في مكان واحد: PDF رسمي من المكتبة الإلكترونية لوزارة التربية والتعليم.</p>
     <div class="stats"><span class="stat">${D.subjects.length} مادة</span><span class="stat">${officialCount} كتاب وزارة</span></div>
   </section>
