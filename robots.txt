@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://waladsaa-dotcom.github.io/kotob-taltes-thanawy/sitemap.xml

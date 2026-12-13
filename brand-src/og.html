@@ -1,0 +1,47 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;width:1200px;height:630px;overflow:hidden;
+    font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif;}
+  .card{position:relative;width:1200px;height:630px;box-sizing:border-box;
+    background:linear-gradient(135deg,#0f766e 0%,#0b5f58 55%,#08423d 100%);
+    padding:64px 72px;display:flex;flex-direction:column;justify-content:center;color:#fff;}
+  .glow{position:absolute;width:720px;height:720px;border-radius:50%;
+    background:radial-gradient(circle,rgba(45,212,191,.30),rgba(45,212,191,0) 65%);
+    top:-260px;left:-200px;}
+  .glow2{position:absolute;width:520px;height:520px;border-radius:50%;
+    background:radial-gradient(circle,rgba(153,246,228,.18),rgba(153,246,228,0) 70%);
+    bottom:-220px;right:-140px;}
+  .row{display:flex;align-items:center;gap:26px;position:relative;z-index:2}
+  .mark{width:104px;height:104px;flex:0 0 104px;border-radius:26px;background:rgba(255,255,255,.12);
+    border:2px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;}
+  .mark svg{width:64px;height:64px}
+  h1{margin:0;font-size:76px;line-height:1.15;font-weight:800;letter-spacing:-1px}
+  .year{font-family:"Noto Sans Arabic",sans-serif;font-size:44px;font-weight:700;color:#99f6e4;
+    direction:ltr;unicode-bidi:isolate;margin-top:6px}
+  .sub{position:relative;z-index:2;margin-top:30px;font-size:33px;line-height:1.6;
+    color:rgba(255,255,255,.94);font-weight:500;max-width:900px}
+  .chips{position:relative;z-index:2;margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+  .chip{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.30);
+    border-radius:999px;padding:10px 22px;font-size:24px;font-weight:700}
+  .rule{position:absolute;left:72px;right:72px;bottom:64px;height:3px;
+    background:linear-gradient(90deg,rgba(153,246,228,.85),rgba(153,246,228,0));z-index:2}
+</style></head>
+<body><div class="card">
+  <div class="glow"></div><div class="glow2"></div>
+  <div class="row">
+    <div class="mark">
+      <svg viewBox="0 0 64 64" fill="none" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 22.5c-3.6-2.6-8.2-3.4-13-3.4v25c4.8 0 9.4.8 13 3.4"/>
+        <path d="M32 22.5c3.6-2.6 8.2-3.4 13-3.4v25c-4.8 0-9.4.8-13 3.4"/>
+        <path d="M32 22.5v25"/>
+      </svg>
+    </div>
+    <div>
+      <h1>كتب ثالثة ثانوي</h1>
+      <div class="year">2026-2027</div>
+    </div>
+  </div>
+  <div class="sub">كتب الوزارة الرسمية PDF — تحميل مباشر من المكتبة الإلكترونية لوزارة التربية والتعليم</div>
+  <div class="chips"><span class="chip">٣٨ كتاب PDF</span><span class="chip">علمي علوم</span><span class="chip">علمي رياضة</span><span class="chip">أدبي</span></div>
+  <div class="rule"></div>
+</div></body></html>

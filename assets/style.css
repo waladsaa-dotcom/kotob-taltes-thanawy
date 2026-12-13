@@ -78,3 +78,7 @@ hr{border:0; border-top:1px solid var(--line); margin:22px 0}
 code{background:var(--accent-soft); padding:1px 6px; border-radius:6px; font-size:13px; direction:ltr; display:inline-block}
 
 span[dir="ltr"]{white-space:nowrap}
+
+.crumbs{font-size:14px; color:var(--muted); margin:2px 0 8px}
+.crumbs a{font-weight:700}
+.crumbs span{margin:0 4px}
