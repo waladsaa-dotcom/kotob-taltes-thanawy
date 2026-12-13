@@ -77,3 +77,5 @@ a.card:hover{text-decoration:none; border-color:var(--accent)}
 .empty{color:var(--muted); font-size:14px; padding:10px 0}
 hr{border:0; border-top:1px solid var(--line); margin:22px 0}
 code{background:var(--accent-soft); padding:1px 6px; border-radius:6px; font-size:13px; direction:ltr; display:inline-block}
+
+span[dir="ltr"]{white-space:nowrap}
