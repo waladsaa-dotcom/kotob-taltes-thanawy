@@ -65,7 +65,6 @@ a.card:hover{text-decoration:none; border-color:var(--accent)}
   border:0; margin-top:12px}
 .btn:hover{text-decoration:none; filter:brightness(1.06)}
 .btn.alt{background:transparent; color:var(--accent); border:1.5px solid var(--accent)}
-.price{font-weight:800; font-size:16px}
 .note{background:var(--warn); border:1px solid var(--warn-line); border-radius:12px; padding:11px 13px;
   font-size:14px; margin:12px 0}
 .list{display:grid; gap:10px}
