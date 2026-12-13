@@ -1,0 +1,919 @@
+{
+ "site": {
+  "title": "كتب تالتة ثانوي",
+  "year": "2026 / 2027",
+  "updated": "13 ديسمبر 2026",
+  "sources": {
+   "official": {
+    "label": "المكتبة الإلكترونية — وزارة التربية والتعليم",
+    "url": "https://studentbooks.moe.gov.eg/books/Books-sec/"
+   },
+   "store": {
+    "label": "متجر مكتبتي (أسعار الكتب الخارجية)",
+    "url": "https://www.maktabtystore.com/"
+   }
+  }
+ },
+ "branches": [
+  {
+   "id": "sci",
+   "name": "علمي علوم",
+   "desc": "عربي + لغة أولى + أحياء + فيزياء + كيمياء"
+  },
+  {
+   "id": "math",
+   "name": "علمي رياضة",
+   "desc": "عربي + لغة أولى + رياضيات + فيزياء + كيمياء"
+  },
+  {
+   "id": "lit",
+   "name": "أدبي",
+   "desc": "عربي + لغة أولى + تاريخ + جغرافيا + إحصاء"
+  }
+ ],
+ "subjects": [
+  {
+   "id": "arabic",
+   "name": "اللغة العربية",
+   "icon": "📖",
+   "branches": [
+    "sci",
+    "math",
+    "lit"
+   ],
+   "official": [
+    {
+     "title": "كتاب اللغة العربية",
+     "lang": "عربي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Arabic_language_Sec3.pdf",
+     "size": "59.1 MB"
+    },
+    {
+     "title": "كتاب القصة",
+     "lang": "عربي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Arabic_language_Story_Sec3.pdf",
+     "size": "16.4 MB"
+    },
+    {
+     "title": "القواعد الأساسية للنحو والصرف",
+     "lang": "عربي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Arabic_language_NAHO_Sec3.pdf",
+     "size": "21.9 MB"
+    }
+   ],
+   "external": [
+    {
+     "brand": "الامتحان",
+     "name": "امتحان عربي 3ث شرح",
+     "kind": "شرح وتدريبات",
+     "price": 278,
+     "url": "https://www.maktabtystore.com/books/elemtehan-ele_083-grade-3-sec-arabic-2026"
+    },
+    {
+     "brand": "الامتحان",
+     "name": "الامتحان اللغة العربية اسئلة 3ث",
+     "kind": "أسئلة وامتحانات",
+     "price": 405,
+     "url": "https://www.maktabtystore.com/books/elemtehan-ele_069-grade-3-sec-arabic-2026"
+    },
+    {
+     "brand": "الأضواء",
+     "name": "الاضواء عربي ث ع شرح",
+     "kind": "شرح وتدريبات",
+     "price": 249,
+     "url": "https://www.maktabtystore.com/books/aladwaa-grade-3-sec-azhar-arabic-full-year-4d7bc6"
+    },
+    {
+     "brand": "الأضواء",
+     "name": "الاضواء عربي ث ع بنك الأسئلة",
+     "kind": "بنك أسئلة",
+     "price": 329,
+     "url": "https://www.maktabtystore.com/books/aladwaa-grade-3-sec-azhar-arabic-full-year-d6b317"
+    },
+    {
+     "brand": "كيان",
+     "name": "كتاب كيان عربي 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 360,
+     "url": "https://www.maktabtystore.com/books/kayan-kay_182-grade-3-sec-arabic-2026"
+    },
+    {
+     "brand": "الإبداع",
+     "name": "الإبداع عربي شرح وتدريبات 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 290,
+     "url": "https://www.maktabtystore.com/books/al-ebdaa-grade-3-sec-arabic-full-year-df9cc6",
+     "scope": "العام الدراسي كاملاً"
+    },
+    {
+     "brand": "الوافي",
+     "name": "الوافي عربي شرح وأسئلة 3ث",
+     "kind": "شرح وأسئلة",
+     "price": 300,
+     "url": "https://www.maktabtystore.com/books/al-wafi-grade-3-sec-arabic-full-year-4290db",
+     "scope": "العام الدراسي كاملاً"
+    }
+   ]
+  },
+  {
+   "id": "english",
+   "name": "اللغة الإنجليزية (لغة أولى)",
+   "icon": "🔤",
+   "branches": [
+    "sci",
+    "math",
+    "lit"
+   ],
+   "official": [
+    {
+     "title": "كتاب الطالب",
+     "lang": "إنجليزي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_language_Sec3_tr1.pdf",
+     "size": "10.6 MB"
+    }
+   ],
+   "external": [
+    {
+     "brand": "المعاصر",
+     "name": "المعاصر إنجليزي 3ث ترم أول",
+     "kind": "شرح وتدريبات",
+     "price": 275,
+     "url": "https://www.maktabtystore.com/books/elmoasser-grade-3-sec-english-term-1-c91c5a",
+     "scope": "الترم الأول"
+    },
+    {
+     "brand": "الزتونة والعمالقة",
+     "name": "العمالقة اللغة الانجليزية 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 350,
+     "url": "https://www.maktabtystore.com/books/al-amaleqa-al__185-grade-3-sec-english-2026"
+    },
+    {
+     "brand": "سينيور (Senior)",
+     "name": "سينيور شرح وتدريبات 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 215,
+     "url": "https://www.maktabtystore.com/books/senior-grade-3-sec-english-full-year-c586e3",
+     "scope": "العام الدراسي كاملاً"
+    },
+    {
+     "brand": "سينيور (Senior)",
+     "name": "سينيور تمارين 3ث",
+     "kind": "تمارين",
+     "price": 230,
+     "url": "https://www.maktabtystore.com/books/senior-grade-3-sec-english-full-year-92de83",
+     "scope": "العام الدراسي كاملاً"
+    },
+    {
+     "brand": "جيم (GEM) / ماستر كي",
+     "name": "جيم ث ع ج1",
+     "kind": "شرح وتدريبات",
+     "price": 275,
+     "url": "https://www.maktabtystore.com/books/gem-grade-3-sec-azhar-arabic-full-year-6d6e39"
+    },
+    {
+     "brand": "فانتاستيك (Fantastic)",
+     "name": "فانتاستك انجليزي 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 200,
+     "url": "https://www.maktabtystore.com/books/fantastic-grade-3-sec-english-full-year-944533"
+    },
+    {
+     "brand": "نيوجينيسيس (My New Friend)",
+     "name": "ماي نيوفريند 3ث ترم اول",
+     "kind": "شرح وتدريبات",
+     "price": 155,
+     "url": "https://www.maktabtystore.com/books/new-genesis-grade-3-sec-english-unverified-5d7781",
+     "scope": "الترم الأول"
+    }
+   ]
+  },
+  {
+   "id": "lang2",
+   "name": "اللغة الأجنبية الثانية",
+   "icon": "🌍",
+   "branches": [
+    "sci",
+    "math",
+    "lit"
+   ],
+   "note": "مادة عامة خارج المجموع. هتختار لغة واحدة حسب مدرستك.",
+   "official": [
+    {
+     "title": "الإنجليزية كلغة تانية",
+     "lang": "إنجليزي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/English_Second_Language_SEC3_Tr1.pdf",
+     "size": "1.7 MB"
+    },
+    {
+     "title": "الفرنسية كلغة تانية",
+     "lang": "فرنسي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Une_deuxieme_langue_francaise_Sec3.pdf",
+     "size": "21.1 MB"
+    },
+    {
+     "title": "الألمانية",
+     "lang": "ألماني",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Deutsch_language_Sec3.pdf",
+     "size": "13.3 MB"
+    },
+    {
+     "title": "الإيطالية",
+     "lang": "إيطالي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Italiano_language_Sec3.pdf",
+     "size": "68.7 MB"
+    },
+    {
+     "title": "الإسبانية",
+     "lang": "إسباني",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Espanol_language_Sec3.pdf",
+     "size": "10.6 MB"
+    }
+   ],
+   "external": []
+  },
+  {
+   "id": "french1",
+   "name": "اللغة الفرنسية (لغة أولى)",
+   "icon": "🗼",
+   "branches": [
+    "sci",
+    "math",
+    "lit"
+   ],
+   "note": "لطلاب مدارس اللغات اللي الفرنسي عندهم لغة أولى.",
+   "official": [
+    {
+     "title": "كتاب الطالب",
+     "lang": "فرنسي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_SB_Sec3.pdf",
+     "size": "76.4 MB"
+    },
+    {
+     "title": "كراسة التدريبات",
+     "lang": "فرنسي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_WB_Sec3.pdf",
+     "size": "34.6 MB"
+    },
+    {
+     "title": "القصة",
+     "lang": "فرنسي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Premiere_langue_francaise_Story_Sec3.pdf",
+     "size": "13.8 MB"
+    }
+   ],
+   "external": [
+    {
+     "brand": "برافو (Bravo)",
+     "name": "برافو لغة فرنسية 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 150,
+     "url": "https://www.maktabtystore.com/books/bravo-bra_161-grade-3-sec-french-2026"
+    },
+    {
+     "brand": "ميرسي (Merci)",
+     "name": "ميرسي للغة الفرنسية 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 200,
+     "url": "https://www.maktabtystore.com/books/merci-mer_181-grade-3-sec-french-2026"
+    }
+   ]
+  },
+  {
+   "id": "religion",
+   "name": "التربية الدينية",
+   "icon": "🕌",
+   "branches": [
+    "sci",
+    "math",
+    "lit"
+   ],
+   "note": "مادة نجاح ورسوب، مش بتتحسب في المجموع.",
+   "official": [
+    {
+     "title": "التربية الدينية الإسلامية",
+     "lang": "عربي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Islamic_religion_Sec3.pdf",
+     "size": "9.9 MB"
+    },
+    {
+     "title": "التربية الدينية المسيحية",
+     "lang": "عربي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Christian_religion_Sec3.pdf",
+     "size": "34.2 MB"
+    }
+   ],
+   "external": [
+    {
+     "brand": "سلاح التلميذ",
+     "name": "كتاب سلاح التلميذ في مادة التربية الدينية الاسلامية للصف الثالث الثانوي للترم الاول",
+     "kind": "شرح وتدريبات",
+     "price": 130,
+     "url": "https://www.maktabtystore.com/books/selah-st052-grade-3-sec-islamic-religion-2026"
+    },
+    {
+     "brand": "الأضواء",
+     "name": "الاضواء تربية دينية ث ع",
+     "kind": "شرح وتدريبات",
+     "price": 125,
+     "url": "https://www.maktabtystore.com/books/aladwaa-grade-3-sec-azhar-arabic-full-year-214733"
+    }
+   ]
+  },
+  {
+   "id": "chemistry",
+   "name": "الكيمياء",
+   "icon": "🧪",
+   "branches": [
+    "sci",
+    "math"
+   ],
+   "official": [
+    {
+     "title": "الكيمياء",
+     "lang": "عربي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_Arabic_Sec3.pdf",
+     "size": "18.4 MB"
+    },
+    {
+     "title": "الكيمياء",
+     "lang": "إنجليزي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_English_Sec3.pdf",
+     "size": "60.4 MB"
+    },
+    {
+     "title": "الكيمياء",
+     "lang": "فرنسي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Chemistry_FR_Sec3.pdf",
+     "size": "19.4 MB"
+    }
+   ],
+   "external": [
+    {
+     "brand": "الامتحان",
+     "name": "كتاب الامتحان كيمياء شرح 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 285,
+     "url": "https://www.maktabtystore.com/books/elemtehan-ele_089-grade-3-sec-chemistry-2026"
+    },
+    {
+     "brand": "الامتحان",
+     "name": "الامتحان كيمياء 3ث اسئلة",
+     "kind": "أسئلة وامتحانات",
+     "price": 340,
+     "url": "https://www.maktabtystore.com/books/elemtehan-ele_081-grade-3-sec-chemistry-2026"
+    },
+    {
+     "brand": "المعاصر",
+     "name": "معاصر كمستري 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 780,
+     "url": "https://www.maktabtystore.com/books/elmoasser-elm_054-grade-3-sec-arabic-2026"
+    },
+    {
+     "brand": "مندليف",
+     "name": "مندليف كيمياء أسئلة 3ث",
+     "kind": "أسئلة وامتحانات",
+     "price": 320,
+     "url": "https://www.maktabtystore.com/books/mendeleev-grade-3-sec-chemistry-full-year-3b7d57",
+     "scope": "العام الدراسي كاملاً"
+    },
+    {
+     "brand": "أيزو (ISO)",
+     "name": "أيزو كيمياء أسئلة 3ث",
+     "kind": "أسئلة وامتحانات",
+     "price": 220,
+     "url": "https://www.maktabtystore.com/books/iso-chem-grade-3-sec-chemistry-full-year-03774a",
+     "scope": "العام الدراسي كاملاً"
+    },
+    {
+     "brand": "الوافي",
+     "name": "الوافي كيمستري شرح 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 330,
+     "url": "https://www.maktabtystore.com/books/al-wafi-grade-3-sec-chemistry-full-year-bea447",
+     "scope": "العام الدراسي كاملاً"
+    },
+    {
+     "brand": "الوافي",
+     "name": "الوافي كيمستري أسئلة 3ث",
+     "kind": "أسئلة وامتحانات",
+     "price": 380,
+     "url": "https://www.maktabtystore.com/books/al-wafi-grade-3-sec-chemistry-full-year-a59d88",
+     "scope": "العام الدراسي كاملاً"
+    },
+    {
+     "brand": "أفوجادرو",
+     "name": "أفوجادرو كيمياء أسئلة 3ث",
+     "kind": "أسئلة وامتحانات",
+     "price": 305,
+     "url": "https://www.maktabtystore.com/books/avogadro-grade-3-sec-chemistry-full-year-646b6b",
+     "scope": "العام الدراسي كاملاً"
+    },
+    {
+     "brand": "التفوق",
+     "name": "التفوق كيمستري 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 439,
+     "url": "https://www.maktabtystore.com/books/al-tafawwoq-al__167-grade-3-sec-arabic-2026"
+    },
+    {
+     "brand": "التفوق",
+     "name": "التفوق كيمياء اسئلة 3ث",
+     "kind": "أسئلة وامتحانات",
+     "price": 330,
+     "url": "https://www.maktabtystore.com/books/al-tafawwoq-al__168-grade-3-sec-chemistry-2026"
+    }
+   ]
+  },
+  {
+   "id": "physics",
+   "name": "الفيزياء",
+   "icon": "⚛️",
+   "branches": [
+    "sci",
+    "math"
+   ],
+   "official": [
+    {
+     "title": "الفيزياء",
+     "lang": "عربي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_Arabic_Sec3.pdf",
+     "size": "44.8 MB"
+    },
+    {
+     "title": "الفيزياء",
+     "lang": "إنجليزي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_English_Sec3.pdf",
+     "size": "41.1 MB"
+    },
+    {
+     "title": "الفيزياء",
+     "lang": "فرنسي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Physics_French_Sec3.pdf",
+     "size": "23.7 MB"
+    }
+   ],
+   "external": [
+    {
+     "brand": "الامتحان",
+     "name": "كتاب الامتحان فيزياء شرح 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 230,
+     "url": "https://www.maktabtystore.com/books/elemtehan-ele_088-grade-3-sec-physics-2026"
+    },
+    {
+     "brand": "الامتحان",
+     "name": "كتاب الامتحان فيزياء اسئلة 3ث",
+     "kind": "أسئلة وامتحانات",
+     "price": 325,
+     "url": "https://www.maktabtystore.com/books/elemtehan-ele_087-grade-3-sec-physics-2026"
+    },
+    {
+     "brand": "الوسام",
+     "name": "الوسام فيزياء أسئلة 3ث",
+     "kind": "أسئلة وامتحانات",
+     "price": 300,
+     "url": "https://www.maktabtystore.com/books/al-wesam-grade-3-sec-physics-full-year-aa4aaa",
+     "scope": "العام الدراسي كاملاً"
+    },
+    {
+     "brand": "الوسام",
+     "name": "الوسام فيزياء ث ع بنك اسئلة",
+     "kind": "بنك أسئلة",
+     "price": 320,
+     "url": "https://www.maktabtystore.com/books/al-wesam-grade-3-sec-physics-full-year-35b45d"
+    },
+    {
+     "brand": "نيوتن",
+     "name": "نيوتن فيزياء أسئلة 3ث",
+     "kind": "أسئلة وامتحانات",
+     "price": 320,
+     "url": "https://www.maktabtystore.com/books/newton-grade-3-sec-physics-full-year-1df56d",
+     "scope": "العام الدراسي كاملاً"
+    },
+    {
+     "brand": "نيوتن",
+     "name": "نيوتن فيزياء ث ع مسائل",
+     "kind": "مسائل وتدريبات",
+     "price": 290,
+     "url": "https://www.maktabtystore.com/books/newton-grade-3-sec-physics-full-year-9e3d35"
+    },
+    {
+     "brand": "التفوق",
+     "name": "التفوق فيزيكس 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 449,
+     "url": "https://www.maktabtystore.com/books/al-tafawwoq-al__166-grade-3-sec-arabic-2026"
+    },
+    {
+     "brand": "التفوق",
+     "name": "التفوق فيزياء اسئلة 3ث",
+     "kind": "أسئلة وامتحانات",
+     "price": 349,
+     "url": "https://www.maktabtystore.com/books/al-tafawwoq-al__165-grade-3-sec-physics-2026"
+    },
+    {
+     "brand": "الخبير",
+     "name": "الخبير فيزياء بنك أسئلة 3ث",
+     "kind": "بنك أسئلة",
+     "price": 305,
+     "url": "https://www.maktabtystore.com/books/al-khabeer-grade-3-sec-physics-full-year-3433b5",
+     "scope": "العام الدراسي كاملاً"
+    },
+    {
+     "brand": "الوافي",
+     "name": "الوافي فيزياء أسئلة 3ث",
+     "kind": "أسئلة وامتحانات",
+     "price": 300,
+     "url": "https://www.maktabtystore.com/books/al-wafi-grade-3-sec-physics-full-year-0d0ecd",
+     "scope": "العام الدراسي كاملاً"
+    }
+   ]
+  },
+  {
+   "id": "biology",
+   "name": "الأحياء",
+   "icon": "🧬",
+   "branches": [
+    "sci"
+   ],
+   "official": [
+    {
+     "title": "الأحياء",
+     "lang": "عربي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_ARABIC_Sec3.pdf",
+     "size": "37.8 MB"
+    },
+    {
+     "title": "الأحياء",
+     "lang": "إنجليزي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_English_Sec3.pdf",
+     "size": "20.0 MB"
+    },
+    {
+     "title": "الأحياء",
+     "lang": "فرنسي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Biology_FR_Sec3.pdf",
+     "size": "18.7 MB"
+    }
+   ],
+   "external": [
+    {
+     "brand": "الامتحان",
+     "name": "الامتحان احياء شرح 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 215,
+     "url": "https://www.maktabtystore.com/books/elemtehan-ele_064-grade-3-sec-biology-2026"
+    },
+    {
+     "brand": "الامتحان",
+     "name": "2027الامتحان احياء اسئلة 3ث",
+     "kind": "أسئلة وامتحانات",
+     "price": 299,
+     "url": "https://www.maktabtystore.com/books/elemtehan-ele_063-grade-3-sec-biology-2026"
+    },
+    {
+     "brand": "المعاصر",
+     "name": "معاصر بيولوجي 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 630,
+     "url": "https://www.maktabtystore.com/books/elmoasser-elm_046-grade-3-sec-arabic-2026"
+    },
+    {
+     "brand": "المرجع",
+     "name": "المرجع أحياء شرح 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 225,
+     "url": "https://www.maktabtystore.com/books/al-marje-grade-3-sec-biology-full-year-46b37b",
+     "scope": "العام الدراسي كاملاً"
+    },
+    {
+     "brand": "المرجع",
+     "name": "المرجع أحياء أسئلة 3ث",
+     "kind": "أسئلة وامتحانات",
+     "price": 260,
+     "url": "https://www.maktabtystore.com/books/al-marje-grade-3-sec-biology-full-year-19d8ff",
+     "scope": "العام الدراسي كاملاً"
+    },
+    {
+     "brand": "التفوق",
+     "name": "التفوق احياء 3ث شرح",
+     "kind": "شرح وتدريبات",
+     "price": 269,
+     "url": "https://www.maktabtystore.com/books/al-tafawwoq-al__163-grade-3-sec-biology-2026"
+    },
+    {
+     "brand": "التفوق",
+     "name": "التفوق احياء 3ث اسئلة",
+     "kind": "أسئلة وامتحانات",
+     "price": 310,
+     "url": "https://www.maktabtystore.com/books/al-tafawwoq-al__162-grade-3-sec-biology-2026"
+    },
+    {
+     "brand": "التميز",
+     "name": "التميز أحياء أسئلة 3ث",
+     "kind": "أسئلة وامتحانات",
+     "price": 280,
+     "url": "https://www.maktabtystore.com/books/al-tamayoz-grade-3-sec-biology-full-year-c7387d",
+     "scope": "العام الدراسي كاملاً"
+    },
+    {
+     "brand": "الوافي",
+     "name": "الوافي أحياء أسئلة 3ث",
+     "kind": "أسئلة وامتحانات",
+     "price": 215,
+     "url": "https://www.maktabtystore.com/books/al-wafi-grade-3-sec-biology-full-year-ee50a6",
+     "scope": "العام الدراسي كاملاً"
+    }
+   ]
+  },
+  {
+   "id": "mathpure",
+   "name": "الرياضيات البحتة",
+   "icon": "📐",
+   "branches": [
+    "math"
+   ],
+   "official": [
+    {
+     "title": "الرياضيات البحتة",
+     "lang": "عربي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/pure_Mathematics_ARABIC_Sec3.pdf",
+     "size": "37.8 MB"
+    },
+    {
+     "title": "الرياضيات البحتة",
+     "lang": "إنجليزي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/pure_Mathematics_ENGLISH_Sec3.pdf",
+     "size": "45.9 MB"
+    },
+    {
+     "title": "الرياضيات البحتة",
+     "lang": "فرنسي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/pure_Mathematics_FRENCH_Sec3.pdf",
+     "size": "46.6 MB"
+    }
+   ],
+   "external": [
+    {
+     "brand": "المعاصر",
+     "name": "المعاصر بحتة 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 445,
+     "url": "https://www.maktabtystore.com/books/elmoasser-elm_029-grade-3-sec-arabic-2026"
+    },
+    {
+     "brand": "المعاصر",
+     "name": "المعاصر بيور 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 585,
+     "url": "https://www.maktabtystore.com/books/elmoasser-elm_030-grade-3-sec-arabic-2026"
+    }
+   ]
+  },
+  {
+   "id": "mathapplied",
+   "name": "الرياضيات التطبيقية",
+   "icon": "📏",
+   "branches": [
+    "math"
+   ],
+   "official": [
+    {
+     "title": "الرياضيات التطبيقية",
+     "lang": "عربي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/applied_Mathematics_ARABIC_Sec3.pdf",
+     "size": "34.4 MB"
+    },
+    {
+     "title": "الرياضيات التطبيقية",
+     "lang": "إنجليزي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/applied_Mathematics_ENGLISH_Sec3.pdf",
+     "size": "7.3 MB"
+    },
+    {
+     "title": "الرياضيات التطبيقية",
+     "lang": "فرنسي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/applied_Mathematics_FRENCH_Sec3.pdf",
+     "size": "7.1 MB"
+    }
+   ],
+   "external": [
+    {
+     "brand": "المعاصر",
+     "name": "المعاصر تطبيقية 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 400,
+     "url": "https://www.maktabtystore.com/books/elmoasser-elm_031-grade-3-sec-arabic-2026"
+    }
+   ]
+  },
+  {
+   "id": "history",
+   "name": "التاريخ",
+   "icon": "🏛️",
+   "branches": [
+    "lit"
+   ],
+   "official": [
+    {
+     "title": "تاريخ مصر والعرب الحديث والمعاصر",
+     "lang": "عربي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/History_Sec3.pdf",
+     "size": "34.4 MB"
+    }
+   ],
+   "external": [
+    {
+     "brand": "الامتحان",
+     "name": "كتاب الامتحان تاريخ شرح 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 265,
+     "url": "https://www.maktabtystore.com/books/elemtehan-ele_085-grade-3-sec-history-2026"
+    },
+    {
+     "brand": "الامتحان",
+     "name": "الامتحان تاريخ اسئله 3ث",
+     "kind": "أسئلة وامتحانات",
+     "price": 265,
+     "url": "https://www.maktabtystore.com/books/elemtehan-ele_071-grade-3-sec-history-2026"
+    }
+   ]
+  },
+  {
+   "id": "geography",
+   "name": "الجغرافيا",
+   "icon": "🗺️",
+   "branches": [
+    "lit"
+   ],
+   "official": [
+    {
+     "title": "الجغرافيا السياسية",
+     "lang": "عربي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Geography_Sec3.pdf",
+     "size": "27.2 MB"
+    }
+   ],
+   "external": [
+    {
+     "brand": "الامتحان",
+     "name": "كتاب الامتحان جغرافيا شرح 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 218,
+     "url": "https://www.maktabtystore.com/books/elemtehan-ele_086-grade-3-sec-geography-2026"
+    },
+    {
+     "brand": "الامتحان",
+     "name": "الامتحان جغرافيا اسئلة 3ث",
+     "kind": "أسئلة وامتحانات",
+     "price": 270,
+     "url": "https://www.maktabtystore.com/books/elemtehan-ele_072-grade-3-sec-geography-2026"
+    }
+   ]
+  },
+  {
+   "id": "statistics",
+   "name": "الإحصاء",
+   "icon": "📈",
+   "branches": [
+    "lit"
+   ],
+   "official": [
+    {
+     "title": "الإحصاء",
+     "lang": "عربي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Statistics_Arabic_Sec3.pdf",
+     "size": "6.8 MB"
+    },
+    {
+     "title": "الإحصاء",
+     "lang": "إنجليزي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Statistics_English_Sec3.pdf",
+     "size": "14.0 MB"
+    },
+    {
+     "title": "الإحصاء",
+     "lang": "فرنسي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Statistics_Fr_Sec3.pdf",
+     "size": "13.4 MB"
+    }
+   ],
+   "external": [
+    {
+     "brand": "المعاصر",
+     "name": "المعاصر احصاء 3ث",
+     "kind": "شرح وتدريبات",
+     "price": 199,
+     "url": "https://www.maktabtystore.com/books/elmoasser-elm_018-grade-3-sec-arabic-2026"
+    },
+    {
+     "brand": "المعاصر",
+     "name": "2027 3ث statisticsمعاصر",
+     "kind": "شرح وتدريبات",
+     "price": 285,
+     "url": "https://www.maktabtystore.com/books/elmoasser-elm_016-grade-3-sec-math-2026"
+    }
+   ]
+  },
+  {
+   "id": "ict",
+   "name": "تكنولوجيا المعلومات (ICT)",
+   "icon": "💻",
+   "branches": [
+    "sci",
+    "math",
+    "lit"
+   ],
+   "official": [
+    {
+     "title": "ICT",
+     "lang": "عربي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/ICT_AR_Sec3.pdf",
+     "size": "6.0 MB"
+    },
+    {
+     "title": "ICT",
+     "lang": "إنجليزي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/ICT_EN_Sec3.pdf",
+     "size": "6.5 MB"
+    }
+   ],
+   "external": []
+  },
+  {
+   "id": "national",
+   "name": "التربية الوطنية",
+   "icon": "🇪🇬",
+   "branches": [
+    "sci",
+    "math",
+    "lit"
+   ],
+   "official": [
+    {
+     "title": "التربية الوطنية",
+     "lang": "عربي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/National_Education_Sec3_tr1.pdf",
+     "size": "29.4 MB"
+    }
+   ],
+   "external": []
+  },
+  {
+   "id": "psych",
+   "name": "علم النفس والاجتماع",
+   "icon": "🧠",
+   "branches": [],
+   "note": "كتاب الوزارة موجود، لكن المادة مش من مواد المجموع في الثانوية العامة 2026/2027 حسب بيان الوزارة. راجع مدرستك.",
+   "official": [
+    {
+     "title": "علم النفس والاجتماع",
+     "lang": "عربي",
+     "term": "الترم الأول",
+     "url": "https://elearnningcontent.blob.core.windows.net/elearnningcontent/2026_2027/Secondry/Secondry3/Term1/StudentBook/Psychology_Sociology_Sec3.pdf",
+     "size": "1.9 MB"
+    }
+   ],
+   "external": []
+  }
+ ]
+}
