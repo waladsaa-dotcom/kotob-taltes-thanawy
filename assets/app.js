@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var REPO = "https://github.com/waladsaa-dotcom/books3sec";
+  var REPO = "https://github.com/waladsaa-dotcom/kotob-taltes-thanawy";
   var D = null;
   var app = document.getElementById("app");
 
