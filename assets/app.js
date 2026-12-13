@@ -28,7 +28,6 @@
   }
 
   function viewHome() {
-    var shared = D.subjects.filter(function (s) { return s.branches && s.branches.length === 3; });
     var branches = D.branches.map(function (b) {
       var n = D.subjects.filter(function (s) { return s.branches && s.branches.indexOf(b.id) > -1; }).length;
       return '<a class="card" href="#/branch/' + esc(b.id) + '"><div class="row"><span class="ic">🎓</span>' +
@@ -49,7 +48,6 @@
       '<div class="search"><input id="q" type="search" inputmode="search" placeholder="دوّر على مادة أو كتاب… (كيمياء، الامتحان، برافو)" aria-label="بحث"></div>' +
       '<div id="results"></div>' +
       '<h2>اختار شعبتك</h2><div class="grid branches">' + branches + '</div>' +
-      '<h2>مواد كل الشعب</h2><div class="chips">' + shared.map(subjectChip).join("") + '</div>' +
       '<h2>كل المواد</h2><div class="chips">' + D.subjects.map(subjectChip).join("") + '</div>' +
       '<div class="note">كتب الوزارة للترم الأول ' + esc(D.site.year) + ' نازلة كلها. الترم التاني الوزارة لسه ما نزّلتهوش على المكتبة الرسمية — أول ما ينزل هنضيفه.</div>';
   }
