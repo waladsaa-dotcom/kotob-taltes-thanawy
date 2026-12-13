@@ -77,6 +77,19 @@ function officialCard(o, depth) {
       <a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">افتح الـ PDF</a></article>`;
 }
 
+function subjectSummary(s) {
+  const bs = s.branches || [];
+  let where;
+  if (bs.length === 3) where = "مادة أساسية في الشعب الثلاثة (علمي علوم، علمي رياضة، وأدبي)";
+  else if (bs.includes("sci") && bs.includes("math")) where = "مادة أساسية في علمي علوم وعلمي رياضة";
+  else if (bs.includes("lit") && bs.length === 1) where = "مادة أساسية في الشعبة الأدبية";
+  else if (bs.length === 0) where = "مادة مش ضمن مواد المجموع في الثانوية العامة";
+  else where = "مادة في " + bs.map(branchName).join(" و");
+  const langs = [...new Set(s.official.map((o) => o.lang))];
+  const langTxt = langs.length > 1 ? " بنسخ " + langs.join(" و") + " حسب لغة الدراسة" : "";
+  return s.name + " " + where + ". على الصفحة دي " + s.official.length + " كتاب وزارة للصف الثالث الثانوي " + YEAR + " (الترم الأول)" + langTxt + "، بروابط تحميل PDF مباشرة من المكتبة الإلكترونية لوزارة التربية والتعليم.";
+}
+
 function write(p, html) {
   mkdirSync(p.split("/").slice(0, -1).join("/") || ".", { recursive: true });
   writeFileSync(p, html);
@@ -91,12 +104,29 @@ const subjectCardsHome = D.branches.map((b) => {
 const chips = D.subjects.map((s) => `<a class="chip" href="subject/${esc(s.id)}/">${esc(s.icon || "📘")} ${esc(s.name)} <small>(${s.official.length})</small></a>`).join("");
 const officialCount = D.subjects.reduce((a, s) => a + s.official.length, 0);
 
+
+const BRANCH_ANSWERS = D.branches.map((b) => {
+  const list = D.subjects.filter((x) => x.branches && x.branches.includes(b.id) && !["lang2","religion","ict","national"].includes(x.id)).map((x) => x.name);
+  return `${b.name}: ${list.join("، ")}`;
+}).join(". ");
+
+const FAQ = [
+  { q: "فين ألاقي كتب الوزارة للصف الثالث الثانوي؟", a: `كتب الوزارة موجودة في المكتبة الإلكترونية لوزارة التربية والتعليم (studentbooks.moe.gov.eg). الموقع ده بيجمع روابط الكتب الرسمية لكل مادة في صفحات مرتبة، والتحميل نفسه بيتم من سيرفرات الوزارة.` },
+  { q: "هل تحميل الكتب مجاني؟", a: `أيوه، التحميل مجاني بالكامل. كل الكتب PDF رسمية من الوزارة، ومن غير تسجيل ولا اشتراك ولا إعلانات.` },
+  { q: "إيه الفرق بين الشعب في ثالثة ثانوي؟", a: `${BRANCH_ANSWERS}.` },
+  { q: "إيه مواد علمي علوم؟", a: `مواد علمي علوم داخل المجموع: اللغة العربية، اللغة الأجنبية الأولى، الأحياء، الفيزياء، الكيمياء.` },
+  { q: "كتب الترم التاني نزلت؟", a: `لأ. المتاح حالياً على المكتبة الرسمية كتب الترم الأول ${YEAR}، والترم التاني هيتضاف أول ما الوزارة تنزّله.` },
+  { q: "كام كتاب على الموقع؟", a: `${officialCount} كتاب وزارة في ${D.subjects.length} مادة، منها نسخ عربي وإنجليزي وفرنسي لمواد العلمي.` }
+];
+const faqHtml = FAQ.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("\n  ");
+
 const homeJsonld = {
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "WebSite", "@id": BASE + "#website", url: BASE, name: "كتب ثالثة ثانوي", inLanguage: "ar", description: "كتب الوزارة الرسمية للصف الثالث الثانوي 2026-2027 بصيغة PDF، مرتبة بالمادة والشعبة." },
     { "@type": "CollectionPage", "@id": BASE + "#page", url: BASE, name: `كتب ثالثة ثانوي ${YEAR} — كتب الوزارة PDF`, isPartOf: { "@id": BASE + "#website" }, inLanguage: "ar" },
-    { "@type": "ItemList", name: "المواد", numberOfItems: D.subjects.length, itemListElement: D.subjects.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: BASE + "subject/" + s.id + "/" })) }
+    { "@type": "ItemList", name: "المواد", numberOfItems: D.subjects.length, itemListElement: D.subjects.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: BASE + "subject/" + s.id + "/" })) },
+    { "@type": "FAQPage", "@id": BASE + "#faq", inLanguage: "ar", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }
   ]
 };
 
@@ -111,12 +141,21 @@ write("index.html", head({
     <p class="lead">كل المواد والشعب في مكان واحد: PDF رسمي من المكتبة الإلكترونية لوزارة التربية والتعليم.</p>
     <div class="stats"><span class="stat">${D.subjects.length} مادة</span><span class="stat">${officialCount} كتاب وزارة</span></div>
   </section>
+  <section class="answer">
+    <h2>كتب ثالثة ثانوي ${esc(YEAR)}: كل كتب الوزارة الرسمية PDF</h2>
+    <p>كتب ثالثة ثانوي ${esc(YEAR)}: كل كتب الوزارة الرسمية PDF لكل المواد والشعب، تحميل مباشر من المكتبة الإلكترونية لوزارة التربية والتعليم.</p>
+    <p>الموقع بيغطي ${D.subjects.length} مادة و${officialCount} كتاب للترم الأول ${esc(YEAR)}، منها نسخ عربي وإنجليزي وفرنسي لمواد العلمي. مفيش تسجيل ولا اشتراك ولا إعلانات.</p>
+  </section>
   <div class="search"><input id="q" type="search" inputmode="search" placeholder="دوّر على مادة أو كتاب… (كيمياء، الأحياء، الإحصاء)" aria-label="بحث"></div>
   <div id="results"></div>
   <h2>اختار شعبتك</h2>
   <div class="grid branches">${subjectCardsHome}</div>
   <h2>كل المواد</h2>
   <div class="chips">${chips}</div>
+  <h2>أسئلة شائعة</h2>
+  <section class="faq">
+  ${faqHtml}
+  </section>
   <div class="note">كتب الوزارة للترم الأول ${esc(YEAR)} نازلة كلها. الترم التاني الوزارة لسه ما نزّلتهوش على المكتبة الرسمية — أول ما ينزل هنضيفه.</div>
 </main>
 <script type="application/json" id="site-data">${JSON.stringify(D)}</script>
@@ -177,6 +216,7 @@ for (const s of D.subjects) {
   <nav class="crumbs" aria-label="مسار"><a href="../../">الرئيسية</a> <span>›</span> <span>${esc(s.name)}</span></nav>
   <h1>${esc(s.icon || "📘")} ${esc(s.name)}</h1>
   ${br ? `<p class="dim">${esc(br)}</p>` : ""}
+  <p class="lead">${esc(subjectSummary(s))}</p>
   ${s.note ? `<div class="note">${esc(s.note)}</div>` : ""}
   <h2>كتب الوزارة (رسمية)</h2>
   <p class="dim">PDF من المكتبة الإلكترونية لوزارة التربية والتعليم — الترم الأول ${esc(YEAR)}.</p>

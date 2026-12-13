@@ -82,3 +82,9 @@ span[dir="ltr"]{white-space:nowrap}
 .crumbs{font-size:14px; color:var(--muted); margin:2px 0 8px}
 .crumbs a{font-weight:700}
 .crumbs span{margin:0 4px}
+
+.answer{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:0 0 14px;box-shadow:var(--shadow)}
+.answer h2{font-size:17px;margin:0 0 8px}
+.answer p{margin:6px 0;font-size:15px}
+.faq h3{font-size:15px;margin:16px 0 4px}
+.faq p{margin:0;color:var(--muted);font-size:14.5px}
