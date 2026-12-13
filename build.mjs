@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const BASE = "https://waladsaa-dotcom.github.io/kotob-taltes-thanawy/";
 const D = JSON.parse(readFileSync("data/books.json", "utf8"));
-const V = "12";
+const V = "13";
 const INDE = "fc0fffa2c6224b7f78f9a8d149255f11";
 const YEAR = D.site.year;
 const today = new Date().toISOString().slice(0, 10);
@@ -33,7 +33,7 @@ function head({ title, desc, canonical, depth, jsonld, bodyAttrs = "" }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(canonical)}">
@@ -47,7 +47,8 @@ function head({ title, desc, canonical, depth, jsonld, bodyAttrs = "" }) {
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
-<meta name="theme-color" content="#E9724C">
+<meta name="theme-color" id="tc" content="#E9724C">
+<script>try{var t=localStorage.getItem("kt-theme")||((window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <link rel="stylesheet" href="${asset(depth)}style.css?v=${V}">
 <link rel="icon" type="image/png" sizes="16x16" href="${BASE}assets/brand/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="${BASE}assets/brand/favicon-32.png">
@@ -67,11 +68,13 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 }
 
 function header(depth, opts = {}) {
-  const link = opts.about ? "" : `<a class="toplink" href="${home(depth)}about/">عن الموقع</a>`;
   return `<header class="top">
   <div class="wrap top-in">
     <a class="brand" href="${home(depth)}"><span class="mark">ث</span><span>كتب ثالثة ثانوي</span></a>
-    ${link}
+    <span class="hacts">
+      <a class="toplink" href="${home(depth)}plan/">جدول مذاكرة</a>
+      <button class="themebtn" id="theme" type="button" aria-pressed="false" aria-label="الوضع الليلي"><span class="sun"></span></button>
+    </span>
   </div>
 </header>`;
 }
@@ -80,6 +83,7 @@ function footer(depth) {
   const nav = [
     `<a href="${home(depth)}">الرئيسية</a>`,
     ...D.branches.map((x) => `<a href="${home(depth)}branch/${x.id}/">كتب ${esc(x.name)}</a>`),
+    `<a href="${home(depth)}plan/">جدول مذاكرة</a>`,
     `<a href="${home(depth)}about/">عن الموقع</a>`
   ].join("");
   return `<footer class="wrap foot">
@@ -92,11 +96,18 @@ function footer(depth) {
 </html>`;
 }
 
-function officialCard(o, dup) {
+function officialCard(o, dup, s, i) {
   const t = dup ? `${o.title} — ${o.lang}` : o.title;
+  const key = `dl-${s.id}-${i}`;
+  const page = BASE + "subject/" + s.id + "/";
+  const share = "https://wa.me/?text=" + encodeURIComponent(`${t} (${s.name}) — كتب ثالثة ثانوي ${YEAR}: ${page}`);
   return `<article class="card"><h3>${esc(t)}</h3>
       <div class="badges"><span class="badge">${esc(o.term || "الترم الأول")}</span><span class="badge grey">${esc(o.lang)}</span>${o.size ? `<span class="badge grey">${esc(o.size)}</span>` : ""}</div>
-      <a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">افتح الـ PDF</a></article>`;
+      <a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener" data-book data-ns="kotobtaltesthanawy" data-key="${key}" data-title="${esc(t)}" data-subject="${esc(s.name)}" data-page="${esc(page)}">حمّل الكتاب</a>
+      <div class="bfoot">
+        <span class="dlcount" data-count data-ns="kotobtaltesthanawy" data-key="${key}">—</span>
+        <a class="share" href="${esc(share)}" target="_blank" rel="noopener" aria-label="شارك الكتاب على واتساب"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.24 8.24-8.24s8.24 3.7 8.24 8.24-3.7 8.24-8.18 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.09-.4-.13-.56.12-.17.25-.64.8-.79.96-.14.17-.29.19-.54.06-.25-.12-1.06-.39-2.02-1.25-.75-.67-1.25-1.49-1.4-1.74-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.44 1.03 2.6c.12.17 1.75 2.79 4.26 3.81.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.19.21-.58.21-1.08.14-1.19-.06-.1-.23-.16-.48-.28z"/></svg>واتساب</a>
+      </div></article>`;
 }
 
 function subjectSummary(s) {
@@ -177,6 +188,7 @@ write("index.html", head({
   canonical: BASE, depth: 0, jsonld: homeJsonld
 }) + header(0) + `
 <main id="app" class="wrap" tabindex="-1">
+  <div class="banner" id="newbanner" hidden><b>نزل كتاب جديد</b><span data-nb></span><button type="button" class="bclose" data-nbclose>تم</button></div>
   <section class="hero">
     <div class="hero-row"><span class="mark">ث</span><span class="yr" dir="ltr">${esc(YEAR)}</span></div>
     <p class="hey">أهلاً بيك</p>
@@ -190,6 +202,12 @@ write("index.html", head({
 
   ${dailyCard}
 
+  <a class="daily" id="resume" hidden href="#">
+      <span class="spine"></span>
+      <span class="dtxt"><span class="dlbl">كمّل من حيث ما وقفت</span><b data-rt></b><i data-rs></i></span>
+      <span class="open">افتحه</span>
+    </a>
+
   <h2>اختار شعبتك</h2>
   <div class="branches">
       ${branchCards}
@@ -199,6 +217,11 @@ write("index.html", head({
   <div class="subs">
       ${subjectRows}
   </div>
+  <a class="plancard reveal" href="${home(0)}plan/">
+      <span class="pico">ج</span>
+      <span class="ptxt"><b>جدول مذاكرة في دقيقة</b><i>اكتب مادتك في كل يوم، وسيبه على جهازك، واطبعه وعلّقه قدامك.</i></span>
+      <span class="pgo">‹</span>
+    </a>
   <a class="cta" href="${esc(waShare)}" target="_blank" rel="noopener">ابعت اللينك لأصحابك</a>
 
   <section class="answer">
@@ -213,6 +236,8 @@ write("index.html", head({
   </section>
 
   <div class="note">كتب الوزارة للترم الأول ${esc(YEAR)} نازلة كلها. الترم التاني الوزارة لسه ما نزّلتهوش على المكتبة الرسمية — أول ما ينزل هنضيفه.</div>
+  <button type="button" class="btn alt" id="asknotify">فعّل تنبيه الكتب الجديدة</button>
+  <p class="dim" style="text-align:center">التنبيه بيوصلك على المتصفح أول ما تفتح الموقع وتلاقي كتاب جديد. مفيش إيميل ولا رقم تليفون.</p>
 </main>
 <script type="application/json" id="site-data">${JSON.stringify(D)}</script>
 ` + footer(0));
@@ -260,7 +285,7 @@ for (const s of D.subjects) {
   const langs = [...new Set(s.official.map((o) => o.lang))].join(" / ");
   const titles = s.official.map((o) => o.title);
   const dup = new Set(titles).size !== titles.length;
-  const cards = s.official.map((o) => officialCard(o, dup)).join("");
+  const cards = s.official.map((o, i) => officialCard(o, dup, s, i)).join("");
   const idx = D.subjects.indexOf(s);
   const c = color(s, idx);
   const siblings = D.subjects.filter((x) => x.id !== s.id && x.branches && s.branches && x.branches.some((b) => s.branches.includes(b))).slice(0, 8);
@@ -297,6 +322,46 @@ for (const s of D.subjects) {
 </main>
 ` + footer(2));
 }
+
+/* ---------- جدول المذاكرة ---------- */
+const DAYS = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+const SLOTS = ["صباح", "بعد الضهر", "بالليل"];
+const planRows = DAYS.map((day) => `    <div class="pday"><b>${esc(day)}</b>${SLOTS.map((sl) => `<input type="text" list="subs" placeholder="${esc(sl)}" aria-label="${esc(day)} — ${esc(sl)}">`).join("")}</div>`).join("\n");
+const subsList = `<datalist id="subs">${D.subjects.map((x) => `<option value="${esc(shortName(x))}"></option>`).join("")}</datalist>`;
+write("plan/index.html", head({
+  title: `جدول مذاكرة للصف الثالث الثانوي ${YEAR} — كتب ثالثة ثانوي`,
+  desc: `جدول مذاكرة أسبوعي بسيط لطلاب ثالثة ثانوي ${YEAR}: تكتب فيه موادك لكل يوم، بيتسجل على جهازك بس من غير حساب، وتقدر تطبعه.`,
+  canonical: BASE + "plan/", depth: 1,
+  jsonld: { "@context": "https://schema.org", "@graph": [
+    { "@type": "WebPage", url: BASE + "plan/", name: "جدول مذاكرة", inLanguage: "ar" },
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "الرئيسية", item: BASE },
+      { "@type": "ListItem", position: 2, name: "جدول مذاكرة", item: BASE + "plan/" }] }
+  ] }
+}) + header(1) + `
+<main id="app" class="wrap" tabindex="-1">
+  <section class="hero page">
+    <div class="hero-row"><span class="mark">ث</span><span class="yr" dir="ltr">${esc(YEAR)}</span></div>
+    <nav class="crumbs" aria-label="مسار"><a href="../">الرئيسية</a><span>›</span>جدول مذاكرة</nav>
+    <h1>جدول مذاكرة</h1>
+    <p class="hero-sub">اكتب مادتك في كل وقت، واطبعه وعلّقه قدامك.</p>
+  </section>
+  <p class="lead">الجدول بيتسجل على جهازك انت بس — مفيش حساب ولا سيرفر ولا حد بيشوفه.</p>
+  <div class="phead" aria-hidden="true"><span></span>${SLOTS.map((sl) => `<span>${esc(sl)}</span>`).join("")}</div>
+  <div class="plan" id="plan">
+${planRows}
+  </div>
+  <div class="pactions">
+    <button type="button" class="btn" id="plan-print">اطبع الجدول</button>
+    <button type="button" class="btn alt" id="plan-clear">امسح الكل</button>
+  </div>
+  ${subsList}
+  <p class="dim" id="plan-status" role="status"></p>
+  <h2>نصايح سريعة</h2>
+  <p class="dim">قسّم المادة على أكتر من يوم، وسيب يوم مراجعة قبل كل امتحان. الكتب كلها PDF على الموقع، فتقدر تفتح أي كتاب وتذاكر منه على طول.</p>
+  <a class="cta" href="../" style="margin-top:14px">كل المواد والكتب</a>
+</main>
+` + footer(1));
 
 /* ---------- عن الموقع ---------- */
 write("about/index.html", head({
@@ -335,6 +400,7 @@ const urls = [
   { loc: BASE, p: "1.0" },
   ...D.branches.map((b) => ({ loc: BASE + "branch/" + b.id + "/", p: "0.8" })),
   ...D.subjects.map((s) => ({ loc: BASE + "subject/" + s.id + "/", p: "0.9" })),
+  { loc: BASE + "plan/", p: "0.6" },
   { loc: BASE + "about/", p: "0.3" }
 ];
 writeFileSync("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
