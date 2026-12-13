@@ -98,8 +98,10 @@
         if (!dd) return;
         var s = (dd.subjects || []).filter(function (x) { return x.id === id; })[0];
         if (!s) return;
+        var titles = (s.official || []).map(function (o) { return o.title; });
+        var dup = titles.filter(function (t, i) { return titles.indexOf(t) === i; }).length !== titles.length;
         var html = (s.official || []).map(function (o) {
-          return '<article class="card"><h3>' + esc(o.title) + '</h3><div class="badges"><span class="badge">' +
+          return '<article class="card"><h3>' + esc(dup ? o.title + " — " + o.lang : o.title) + '</h3><div class="badges"><span class="badge">' +
             esc(o.term || "الترم الأول") + '</span><span class="badge grey">' + esc(o.lang) + '</span>' +
             (o.size ? '<span class="badge grey">' + esc(o.size) + '</span>' : '') +
             '</div><a class="btn" href="' + esc(o.url) + '" target="_blank" rel="noopener">افتح الـ PDF</a></article>';

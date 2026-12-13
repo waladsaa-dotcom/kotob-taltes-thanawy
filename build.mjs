@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const BASE = "https://waladsaa-dotcom.github.io/kotob-taltes-thanawy/";
 const D = JSON.parse(readFileSync("data/books.json", "utf8"));
-const V = "10";
+const V = "11";
 const YEAR = D.site.year;
 const today = new Date().toISOString().slice(0, 10);
 
